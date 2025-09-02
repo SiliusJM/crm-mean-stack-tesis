@@ -4,6 +4,7 @@ Sistema CRM desarrollado como parte de la tesis de la universidad para **RIA ARJ
 El objetivo principal es optimizar la **gestión de clientes**, centralizando la información en una plataforma automatizada que reduce errores, mejora la comunicación y facilita el seguimiento de oportunidades comerciales.
 Incluye login de usuario, registro, edición, eliminación y búsqueda de clientes.
 El sistema permite gestionar clientes, ventas, servicios, pagos, colaboradores, comunicaciones y más.
+
 ---
 
 
