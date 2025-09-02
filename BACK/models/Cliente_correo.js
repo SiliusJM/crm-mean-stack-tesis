@@ -1,0 +1,13 @@
+var mongoose = require('mongoose');
+var Schema = mongoose.Schema;
+
+var Cliente_correoSchema = Schema({
+    asunto: {type: String, required: true},
+    contenido: {type: String, required: true},
+    cliente: {type: Schema.ObjectId, ref: 'cliente' ,required: false},
+    asesor: {type: Schema.ObjectId, ref: 'colaborador' ,required: false},
+    createAt: {type: Date, default: Date.now, required: true},
+});
+
+
+module.exports = mongoose.model('cliente_correo', Cliente_correoSchema);

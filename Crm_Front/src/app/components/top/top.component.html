@@ -1,0 +1,242 @@
+            <!--begin::Header-->
+            <div id="kt_header" class="header header-fixed" style="background-color: #1e1e2d;">
+                <!--begin::Container-->
+                <div class="container-fluid d-flex align-items-stretch justify-content-between">
+                    <!--begin::Header Menu Wrapper-->
+                    <div class="header-menu-wrapper header-menu-wrapper-left" id="kt_header_menu_wrapper">
+                        <!--begin::Header Menu-->
+                        <div id="kt_header_menu" class="header-menu header-menu-mobile header-menu-layout-default">
+                            <!--begin::Header Nav-->
+                            <ul class="menu-nav">
+                                <!-- <li class="menu-item menu-item-open menu-item-here menu-item-submenu menu-item-rel menu-item-open menu-item-here menu-item-active" data-menu-toggle="click" aria-haspopup="true">
+                                    <a (click)="logout()" class="menu-link menu-toggle" style="background-color: #282f48;">
+                                        <span class="menu-text" style="color: white !important">Cerrar sesión</span>
+                                        <i class="menu-arrow"></i>
+                                    </a>
+                                </li> -->
+                                
+                            </ul>
+                            <!--end::Header Nav-->
+                        </div>
+                        <!--end::Header Menu-->
+                    </div>
+                    <!--end::Header Menu Wrapper-->
+                    <!--begin::Topbar-->
+                    <div class="topbar">
+
+                        
+                        
+                        <!--begin::User-->
+                        <div class="topbar-item">
+
+                            
+
+                            <div class="dropdown">
+                                <!--begin::Toggle-->
+                                <div class="topbar-item" data-toggle="dropdown" data-offset="10px,0px" aria-expanded="false">
+                                    <div class="btn btn-icon btn-clean btn-dropdown btn-lg mr-1 pulse pulse">
+                                        <span class="svg-icon svg-icon svg-icon-2x"><!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo1/dist/../src/media/svg/icons/General/Notifications1.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                            <title>Stockholm-icons / General / Notifications1</title>
+                                            <desc>Created with Sketch.</desc>
+                                            <defs/>
+                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                <path d="M17,12 L18.5,12 C19.3284271,12 20,12.6715729 20,13.5 C20,14.3284271 19.3284271,15 18.5,15 L5.5,15 C4.67157288,15 4,14.3284271 4,13.5 C4,12.6715729 4.67157288,12 5.5,12 L7,12 L7.5582739,6.97553494 C7.80974924,4.71225688 9.72279394,3 12,3 C14.2772061,3 16.1902508,4.71225688 16.4417261,6.97553494 L17,12 Z" fill="#000000"/>
+                                                <rect fill="#000000" opacity="0.3" x="10" y="16" width="4" height="4" rx="2"/>
+                                            </g>
+                                        </svg><!--end::Svg Icon--></span>	                        <span *ngIf="tareas.length >= 1" class="pulse-ring"></span>
+                                                                </div>
+                                                            </div>
+                                                            <!--end::Toggle-->
+                                    
+                                                            <!--begin::Dropdown-->
+                                                            <div class="dropdown-menu p-0 m-0 dropdown-menu-right dropdown-menu-anim-up dropdown-menu-lg" style="">
+                                                                <form>
+                                                                    <!--begin::Header-->
+                                        <div class="d-flex flex-column pt-5 pb-4 bgi-size-cover bgi-no-repeat rounded-top" style="background-image: url(assets/images/notification.jpg)">
+                                            <!--begin::Title-->
+                                            <h4 class="d-flex flex-center rounded-top">
+                                                <span class="text-white">Mis Tareas</span>
+                                                <!-- <span class="btn btn-text btn-success btn-sm font-weight-bold btn-font-md ml-2">23 new</span> -->
+                                            </h4>
+                                            <!--end::Title-->
+                                    
+                                            <!--begin::Tabs-->
+                                            <!-- <ul class="nav nav-bold nav-tabs nav-tabs-line nav-tabs-line-3x nav-tabs-line-transparent-white nav-tabs-line-active-border-success mt-3 px-8" role="tablist">
+                                                <li class="nav-item">
+                                                    <a class="nav-link show active" data-toggle="tab" href="#topbar_notifications_notifications">Llamadas</a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" data-toggle="tab" href="#topbar_notifications_events">Otros</a>
+                                                </li>
+                                            </ul> -->
+                                            <!--end::Tabs-->
+                                        </div>
+                                    <!--end::Header-->
+                                    
+                                    <!--begin::Content-->
+                                    <div class="tab-content">
+                                        <!--begin::Tabpane-->
+                                        <div class="tab-pane show active" id="topbar_notifications_notifications" role="tabpanel">
+                                            <!--begin::Scroll-->
+                                            <div class="navi navi-hover scroll my-4 ps" data-scroll="true" data-height="300" data-mobile-height="200" style="height: 300px; overflow: hidden;">
+                                                <ng-container>
+                                                    <div *ngIf="tareas.length == 0" class="d-flex flex-center text-center text-muted min-h-200px">
+                                                        No hay tareas pendientes.
+                                                    </div>
+                                                </ng-container>
+                                                <!--begin::Item-->
+                                                <a  class="navi-item" *ngFor="let tarea of tareas" [routerLink]="['/cliente/buyer', tarea.cliente._id, 'prospeccion', 'tareas']">
+                                                    <div  class="navi-link">
+                                                        <div class="navi-icon mr-2">
+                                                            <i *ngIf="tarea.tipo == 'Llamada'" class="flaticon2-phone text-success"></i>
+                                                            <i *ngIf="tarea.tipo == 'Correo'" class="flaticon-multimedia text-warning"></i>
+                                                            <i *ngIf="tarea.tipo == 'Venta'" class="flaticon-price-tag text-success"></i>
+                                                            <i *ngIf="tarea.tipo == 'Otro'" class="flaticon-squares-1 text-primary"></i>
+                                                        </div>
+                                                        <div class="navi-text">
+                                                            <div class="font-weight-bold">
+                                                                {{ tarea.tarea }}
+                                                            </div>
+                                                            <div class="text-muted">
+                                                                {{ tarea.cliente.nombres }} {{ tarea.cliente.apellidos }}
+                                                            </div>
+                                                            <div class="text-muted">
+                                                                {{ tarea.fecha | date: 'dd MMMM' }} - {{ tarea.hora }}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                                <!--end::Item-->
+    
+                                                
+                                                <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></div>
+                                            <!--end::Scroll-->
+                                    
+                                            <!--begin::Action-->
+                                            <!-- <div class="d-flex flex-center pt-7"><a href="#" class="btn btn-light-primary font-weight-bold text-center">See All</a></div> -->
+                                            <!--end::Action-->
+                                        </div>
+                                        <!--end::Tabpane-->
+                                    
+                                        <!--begin::Tabpane-->
+                                        <div class="tab-pane" id="topbar_notifications_events" role="tabpanel">
+                                            <!--begin::Nav-->
+                                            <div class="navi navi-hover scroll my-4 ps" data-scroll="true" data-height="300" data-mobile-height="200" style="height: 300px; overflow: hidden;">
+                                                <!--begin::Item-->
+                                                <a href="#" class="navi-item">
+                                                    <div class="navi-link">
+                                                        <div class="navi-icon mr-2">
+                                                            <i class="flaticon2-line-chart text-success"></i>
+                                                        </div>
+                                                        <div class="navi-text">
+                                                            <div class="font-weight-bold">
+                                                                New report has been received
+                                                            </div>
+                                                            <div class="text-muted">
+                                                                23 hrs ago
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                                <!--end::Item-->
+                                    
+                                                
+                                            <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></div>
+                                            <!--end::Nav-->
+                                        </div>
+                                        <!--end::Tabpane-->
+                                    
+                                        <!--begin::Tabpane-->
+                                        <div class="tab-pane" id="topbar_notifications_logs" role="tabpanel">
+                                            <!--begin::Nav-->
+                                            <div class="d-flex flex-center text-center text-muted min-h-200px">
+                                                No hay tareas pendientes.
+                                            </div>
+                                            <!--end::Nav-->
+                                        </div>
+                                        <!--end::Tabpane-->
+                                    </div>
+                                    <!--end::Content-->
+                                                                </form>
+                                                            </div>
+                                                            <!--end::Dropdown-->
+                            </div>
+
+                            <!-- <div class="btn btn-icon w-auto btn-clean d-flex align-items-center btn-lg px-2" id="kt_quick_user_toggle">
+                                <span class="text-muted font-weight-bold font-size-base d-none d-md-inline mr-1">Hola,</span>
+                                <span class="text-dark-50 font-weight-bolder font-size-base d-none d-md-inline mr-3">{{user.nombres}}</span>
+                                <span class="symbol symbol-35 symbol-light-success">
+                                    <span class="symbol-label font-size-h5 font-weight-bold">
+                                        {{user.nombres.substr(0,1)}}{{user.apellidos.substr(0,1)}}
+                                    </span>
+                                </span>
+                            </div> -->
+                            <div *ngIf="errorMessage" class="alert alert-danger">
+                                {{ errorMessage }}
+                              </div>
+                            <div class="dropdown dropdown-inline">
+                                <button type="button" class="btn btn-clean w-auto btn-icon d-flex align-items-center btn-lg px-2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <span class="text-muted font-weight-bold font-size-base d-none d-md-inline mr-1">Hola,</span>
+                                    <span class="text-dark-50 font-weight-bolder font-size-base d-none d-md-inline mr-3">{{user.nombres}} {{user.apellidos}}</span>
+                                    <span class="symbol symbol-35 symbol-light-success">
+                                        <span class="symbol-label font-size-h5 font-weight-bold">
+                                            {{user.nombres.substr(0,1)}}{{user.apellidos.substr(0,1)}}
+                                        </span>
+                                    </span>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a class="dropdown-item" [routerLink]="['/user/edit']">
+                                        <i class="icon-1x text-dark-50 flaticon-edit"></i> &nbsp; Cambiar contraseña
+                                    </a>
+                                    <a style="cursor: pointer;" class="dropdown-item" (click)="logout()">
+                                        <i class="flaticon-logout"></i> &nbsp; Cerrar sesión
+                                    </a>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <!--end::User-->
+                    </div>
+                    <!--end::Topbar-->
+                </div>
+                <!--end::Container-->
+            </div>
+
+            <div id="kt_header_mobile" class="header-mobile align-items-center  header-mobile-fixed ">
+                <!--begin::Logo-->
+                <a>
+                    <img alt="Logo" src="assets/media/logos/logo-ria-horizontal-blanco.png" style="height: 65px;">
+                </a>
+                <!--end::Logo-->
+            
+                <!--begin::Toolbar-->
+                <div class="d-flex align-items-center">
+                                <!--begin::Aside Mobile Toggle-->
+                        <button class="btn p-0 burger-icon burger-icon-left" id="kt_aside_mobile_toggle">
+                            <span></span>
+                        </button>
+                        <!--end::Aside Mobile Toggle-->
+                    
+                                <!--begin::Header Menu Mobile Toggle-->
+                        <button class="btn p-0 burger-icon ml-4" id="kt_header_mobile_toggle">
+                            <span></span>
+                        </button>
+                        <!--end::Header Menu Mobile Toggle-->
+                    
+                    <!--begin::Topbar Mobile Toggle-->
+                    <button class="btn btn-hover-text-primary p-0 ml-2" id="kt_header_mobile_topbar_toggle">
+                        <span class="svg-icon svg-icon-xl"><!--begin::Svg Icon | path:/metronic/theme/html/demo1/dist/assets/media/svg/icons/General/User.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                <title>Stockholm-icons / General / User</title>
+                <desc>Created with Sketch.</desc>
+                <defs></defs>
+                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                    <polygon points="0 0 24 0 24 24 0 24"></polygon>
+                    <path d="M12,11 C9.790861,11 8,9.209139 8,7 C8,4.790861 9.790861,3 12,3 C14.209139,3 16,4.790861 16,7 C16,9.209139 14.209139,11 12,11 Z" fill="#000000" fill-rule="nonzero" opacity="0.3"></path>
+                    <path d="M3.00065168,20.1992055 C3.38825852,15.4265159 7.26191235,13 11.9833413,13 C16.7712164,13 20.7048837,15.2931929 20.9979143,20.2 C21.0095879,20.3954741 20.9979143,21 20.2466999,21 C16.541124,21 11.0347247,21 3.72750223,21 C3.47671215,21 2.97953825,20.45918 3.00065168,20.1992055 Z" fill="#000000" fill-rule="nonzero"></path>
+                </g>
+            </svg><!--end::Svg Icon--></span>		</button>
+                    <!--end::Topbar Mobile Toggle-->
+                </div>
+                <!--end::Toolbar-->
+            </div>
+            <!--end::Header-->

@@ -1,0 +1,258 @@
+<div class="d-flex flex-column flex-root">
+    <div class="d-flex flex-row flex-column-fluid page">
+        <app-sidebar></app-sidebar>
+
+        <div class="d-flex flex-column flex-row-fluid wrapper" id="kt_wrapper">
+            <app-top></app-top>
+            <!--begin::Content-->
+            <div class="content d-flex flex-column flex-column-fluid" id="kt_content">
+                <!--begin::Subheader-->
+                <div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+                    <div
+                        class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+                        <!--begin::Info-->
+                        <div class="d-flex align-items-center flex-wrap mr-2">
+                            <!--begin::Page Title-->
+                            <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">Clientes</h5>
+                            <!--end::Page Title-->
+                            <!--begin::Actions-->
+                            <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
+                            <ul class="breadcrumb breadcrumb-transparent breadcrumb-dot font-weight-bold p-0 my-2 font-size-sm">
+                                <li class="breadcrumb-item text-muted">
+                                    <a [routerLink]="['/cliente']" class="text-muted">Listado de clientes</a>
+                                </li>
+                                <!-- <li class="breadcrumb-item text-muted">
+                                    <a [routerLink]="['/cliente/buyer/'+id+'/dashboard']" class="text-muted">Dashboard</a>
+                                </li> -->
+                                <li class="breadcrumb-item active">
+                                    <a class="text-muted">Archivos</a>
+                                </li>
+                            </ul>
+                            <!--end::Actions-->
+                        </div>
+                        <!--end::Info-->
+
+                    </div>
+                </div>
+
+                <div class="d-flex flex-column-fluid">
+                    <!--begin::Container-->
+                    <div class="container">
+                        <div class="d-flex flex-row">
+                            <!--begin::Aside-->
+                            <app-aside-cliente></app-aside-cliente>
+
+                            <!--end::Aside-->
+                            <!--begin::Content-->
+                            <div class="flex-row-fluid ml-lg-8">
+                                <!--begin::Card-->
+                                <div class="card card-custom">
+                                    <!--begin::Header-->
+                                    <div class="card-header py-3">
+                                        <div class="card-title align-items-start flex-column">
+                                            <h3 class="card-label font-weight-bolder text-dark">Archivos del cliente
+                                            </h3>
+                                            <span class="text-muted font-weight-bold font-size-sm mt-1">Registro de archivos</span>
+                                        </div>
+                                        <div class="card-toolbar">
+                                            <div class="btn-group" role="group" aria-label="Basic mixed styles example">
+                                                <a [routerLink]="['/cliente/buyer/'+id+'/prospeccion']"
+                                                    class="btn btn-danger">Actividades</a>
+                                                <a [routerLink]="['/cliente/buyer/'+id+'/prospeccion/intereses']"
+                                                    class="btn btn-warning">Archivos</a>
+                                                <a [routerLink]="['/cliente/buyer/'+id+'/prospeccion/llamadas']"
+                                                    class="btn btn-success">Llamadas</a>
+                                                <a [routerLink]="['/cliente/buyer/'+id+'/prospeccion/correos']"
+                                                    class="btn btn-info">Correo</a>
+                                                <a [routerLink]="['/cliente/buyer/'+id+'/prospeccion/tareas']"
+                                                    class="btn btn-dark">Tareas</a>
+                                            </div>
+                                        </div>
+                                        <!--end::Header-->
+                                        <!--begin::Form-->
+                                        <div class="card-body">
+                                            <!-- Predios -->
+                                            <!-- <div class="form-group row">
+                                                <label
+                                                    class="col-xl-3 col-lg-3 col-form-label">Predios</label>
+                                                <div class="col-lg-9 col-xl-9 ">
+                                                    <div>
+                                                         
+                                                        <div 
+                                                            *ngIf="cliente.predios && cliente.predios !== 'undefined' && !cliente.predios.includes('[object%20File]') && !cliente.predios.includes('[object20File]')">
+                                                            <a [href]="getFileUrl(cliente.predios, 'predios')"
+                                                                target="_blank"
+                                                                class="btn btn-primary">Ver PDF</a>
+                                                        </div>
+                                                        <div
+                                                            *ngIf="!cliente.predios || cliente.predios === 'undefined' || cliente.predios.includes('[object%20File]') || cliente.predios.includes('[object20File]')">
+                                                            <p class="text-danger">No existe PDF
+                                                                subido</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div> -->
+
+
+                                            <!-- Copia de Cédula -->
+                                            <!-- <div class="form-group row">
+                                                <label
+                                                    class="col-xl-3 col-lg-3 col-form-label">Copia
+                                                    de Cédula</label>
+                                                <div class="col-lg-9 col-xl-9">
+                                                    <div>
+                                                        
+                                                        <div
+                                                            *ngIf="cliente.copiaCedula && cliente.copiaCedula !== 'undefined' && !cliente.copiaCedula.includes('[object%20File]') && !cliente.copiaCedula.includes('[object20File]')">
+                                                            <a [href]="getFileUrl(cliente.copiaCedula, 'copiaCedula')"
+                                                                target="_blank"
+                                                                class="btn btn-primary">Ver PDF</a>
+                                                        </div>
+                                                        <div
+                                                            *ngIf="!cliente.copiaCedula || cliente.copiaCedula === 'undefined' || cliente.copiaCedula.includes('[object%20File]') || cliente.copiaCedula.includes('[object20File]')">
+                                                            <p class="text-danger">No existe PDF
+                                                                subido</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div> -->
+
+                                            <!-- Escrituras -->
+                                            <!-- <div class="form-group row">
+                                                <label
+                                                    class="col-xl-3 col-lg-3 col-form-label">Escrituras</label>
+                                                <div class="col-lg-9 col-xl-9">
+                                                    <div>                                                      
+                                                        <div
+                                                            *ngIf="cliente.escrituras && cliente.escrituras !== 'undefined' && !cliente.escrituras.includes('[object%20File]') && !cliente.escrituras.includes('[object20File]')">
+                                                            <a [href]="getFileUrl(cliente.escrituras, 'escrituras')"
+                                                                target="_blank"
+                                                                class="btn btn-primary">Ver PDF</a>
+                                                        </div>
+                                                        <div
+                                                            *ngIf="!cliente.escrituras || cliente.escrituras === 'undefined' || cliente.escrituras.includes('[object%20File]') || cliente.escrituras.includes('[object20File]')">
+                                                            <p class="text-danger">No existe PDF
+                                                                subido</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div> -->
+
+                                            <!-- Planos -->
+                                            <!-- <div class="form-group row">
+                                                <label
+                                                    class="col-xl-3 col-lg-3 col-form-label">Planos</label>
+                                                <div class="col-lg-9 col-xl-9">
+                                                    <div>
+                                                         
+                                                        <div
+                                                            *ngIf="cliente.planos && cliente.planos !== 'undefined' && !cliente.planos.includes('[object%20File]') && !cliente.planos.includes('[object20File]')">
+                                                            <a [href]="getFileUrl(cliente.planos, 'planos')"
+                                                                target="_blank"
+                                                                class="btn btn-primary">Ver PDF</a>
+                                                        </div>
+                                                        <div 
+                                                            *ngIf="!cliente.planos || cliente.planos === 'undefined' || cliente.planos.includes('[object%20File]') || cliente.planos.includes('[object20File]')">
+                                                            <p class="text-danger">No existe PDF
+                                                                subido</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div> -->
+
+                                            <!-- INICIO - Boton Subir Archivo -->
+                                            <div class="form-group row">
+                                                <div class="upload-container">
+                                                    <div class="file-input mb-3">
+                                                      <input type="file" multiple (change)="onFileSelected($event)" #fileInput class="d-none">
+                                                      <button type="button" (click)="fileInput.click()" class="btn btn-outline-primary">
+                                                        <i class="fa fa-upload me-2"></i> Añadir archivos
+                                                      </button>
+                                                    </div>
+                                                    
+                                                    <div *ngIf="archivosSeleccionados.length > 0" class="selected-files mb-3">
+                                                      <h5>Archivos seleccionados:</h5>
+                                                      <ul class="list-group">
+                                                        <li *ngFor="let archivo of archivosSeleccionados" class="list-group-item">
+                                                          <i class="fa fa-file me-2"></i> {{ archivo.name }} ({{ (archivo.size / 1024).toFixed(2) }} KB)
+                                                        </li>
+                                                      </ul>
+                                                      
+                                                      <button type="button" (click)="subirArchivos()" [disabled]="subiendoArchivos" class="btn btn-primary mt-3">
+                                                        <span *ngIf="subiendoArchivos" class="spinner-border spinner-border-sm me-2"></span>
+                                                        Subir archivos
+                                                      </button>
+                                                    </div>
+                                                    
+                                                    <!-- <div *ngIf="mensaje" class="alert alert-success mt-3">
+                                                      {{ mensaje }}
+                                                    </div>
+                                                    
+                                                    <div *ngIf="error" class="alert alert-danger mt-3">
+                                                      {{ error }}
+                                                    </div> -->
+                                                  </div>
+                                            </div>
+                                            <!-- FIN - Boton Subir Archivo -->
+
+
+                                            <!--INICIO - LISTAR ARCHIVOS-->
+                                            <div class="archivos-container">
+                                                <h3>Archivos del Cliente</h3>
+                                                
+                                                <div *ngIf="cargando" class="text-center">
+                                                  <div class="spinner-border" role="status">
+                                                    <span class="visually-hidden">Cargando...</span>
+                                                  </div>
+                                                </div>
+                                                
+                                                <div *ngIf="!cargando && archivos.length === 0" class="alert alert-info">
+                                                  No hay archivos registrados para este cliente.
+                                                </div>
+                                                
+                                                <div *ngIf="!cargando && archivos.length > 0" class="lista-archivos">
+                                                  <table class="table table-striped">
+                                                    <thead>
+                                                      <tr>
+                                                        <th>Nombre</th>
+                                                        <th>Tipo</th>
+                                                        <th>Fecha de subida</th>
+                                                        <th>Acción</th>
+                                                      </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                      <tr *ngFor="let archivo of archivos">
+                                                        <td>{{ archivo.nombre }}</td>
+                                                        <td>{{ archivo.tipo }}</td>
+                                                        <td>{{ archivo.fechaSubida | date:'dd/MM/yyyy HH:mm' }}</td>
+                                                        <td>
+                                                          <a [href]="getArchivoUrl(archivo._id)" target="_blank" *ngIf="esPdf(archivo.tipo)" class="btn btn-sm btn-info">
+                                                            <i class="fa fa-eye"></i> Ver
+                                                          </a>
+                                                          <a [href]="getArchivoUrl(archivo._id)" download *ngIf="!esPdf(archivo.tipo)" class="btn btn-sm btn-success">
+                                                            <i class="fa fa-download"></i> Descargar
+                                                          </a>
+                                                        </td>
+                                                      </tr>
+                                                    </tbody>
+                                                  </table>
+                                                </div>
+                                              </div>
+                                              <!--FIN - LISTAR ARCHIVOS-->
+                                              
+
+
+                                        </div>
+                                        <!--end::Form-->
+                                    </div>
+                                </div>
+                                <!--end::Content-->
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>

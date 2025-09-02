@@ -1,0 +1,3 @@
+:host ::ng-deep .visually-hidden {
+    display: none !important;
+  }
