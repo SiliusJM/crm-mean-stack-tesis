@@ -87,3 +87,87 @@ El sistema permite gestionar clientes, ventas, servicios, pagos, colaboradores, 
 - Vista crear nueva lista de contactos
 
 ---
+
+# 📦 Estructura del proyecto
+
+## Backend (Node.js + Express + MongoDB)
+  - **models:** Definición de esquemas con Mongoose.
+  - **routes:** Rutas para clientes y autenticación.
+  - **controllers:** Lógica de negocio.
+  - **app.js:** Punto de entrada del servidor.
+  - **.env:** Variables de entorno **Por temas de seguridad se subió un ejemplo**.
+    
+## Frontend (Angular)
+  - **auth:** Módulo de login.
+  - **clientes:** Módulo de clientes.
+  - **services:** Servicios para consumir APIs.
+  - **app.module.ts:** Configuración principal.
+    
+---
+# ▶️ Cómo ejecutar el proyecto
+## 1. Clonar el repositorio
+
+```
+git clone https://github.com/SiliusJM/crm-mean-stack-tesis.git
+```
+
+## 2. Instalar dependencias y ejecutar Backend
+Abre una terminal y navega a la **carpeta del backend**
+
+> Instala las dependencias:
+```
+cd  BACK
+npm  install
+npm  start
+```
+> **Nota:** El **backend** corre en http://localhost:4201
+## 3. Instalar dependencias y ejecutar Frontend
+Abre una terminal y navega a la **carpeta del frontend**
+
+> Instala las dependencias:
+```
+cd  Crm_Front
+npm  install  -g  @angular/cli
+npm  install
+ng  serve
+```
+> **Nota:** El **frontend** corre en http://localhost:4200
+
+# ⚙️ Configuración de claves y archivos sensibles
+Por seguridad, los archivos con claves privadas o públicas no están incluidos en este repositorio.
+**`¿Qué hacer después de clonar?`**
+
+ 1. **Claves Web Push (VAPID)**
+ - Genera tus propias claves VAPID en web-push-codelab.glitch.me o usando la herramienta de tu preferencia.
+ - Copia el archivo **src/app/services/global.example.ts** a **src/app/services/global.ts** y coloca tu clave pública en el campo **VAPID_PUBLIC_KEY**.
+ 2. **Variables de entorno del backend**
+ -   Crea un archivo  `.env`  en la raíz del backend (`/BACK`) con tus propias variables.
+ > **Nota:** **Nunca subas tus claves reales al repositorio público. Usa `.env.example` para mostrar la estructura.**
+ 
+ ## 🗝️ ¿De dónde obtener las claves del archivo  `.env`?
+|     Variable           |Descripción|Cómo obtenerla / Generarla|
+|----------------|-------------------------------|-----------------------------|
+|`VAPID_PUBLIC_KEY`|Clave pública para notificaciones push web            |Genera tus claves VAPID en web-push-codelab.glitch.me o usando `web-push` npm            |
+|`VAPID_PRIVATE_KEY`          |Clave privada para notificaciones push web	            |Igual que la pública, se genera en el mismo proceso           |
+|`API_BREVO`|API Key para el servicio de email Brevo (antes Sendinblue)|Crea una cuenta en [Brevo](https://www.brevo.com) y genera tu API Key en el panel de desarrollador|
+|`PASSWORD_DEFECTO`          |Contraseña por defecto para nuevos usuarios            |Define la contraseña que desees usar por defecto            |
+|`COMPANY_NAME`        |Nombre de tu empresa|Escribe el nombre de tu empresa|
+|`EMAIL_COMPANY`          |Email principal de la empresa            |Usa el correo corporativo que prefieras            |
+|`USER_SMTP`|Usuario SMTP para envío de correos|Usa el correo configurado en tu proveedor SMTP (Gmail, Outlook, etc.)|
+|`PASS_SMTP`         |Contraseña SMTP para envío de correos            |Genera una contraseña de aplicación en tu proveedor de correo (por ejemplo, Gmail: [aquí](https://kinsta.com/es/blog/gmail-smtp-servidor/))            |
+|`SECRET`|Clave secreta para JWT y otras funciones internas|Genera una cadena aleatoria segura|
+|`EMAIL_ADMIN`|Email del administrador            |Usa el correo del administrador           |
+|`PASS_ADMIN`|Contraseña del administrador|Define la contraseña del administrador|
+
+
+
+# 📌 Notas
+
+-   Se utilizó Angular con NgModules (no standalone).
+-   Autenticación básica para login.
+-   Uso de MongoDB Atlas o local según configuración.
+
+### Recuerda
+Nunca subas tus claves reales al repositorio. 
+Proporciona archivos de ejemplo y documentación clara para que otros usuarios puedan configurar el sistema correctamente.
+
